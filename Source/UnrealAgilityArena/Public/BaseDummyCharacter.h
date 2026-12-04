@@ -3,8 +3,11 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "BatteryStatus.h"
 #include "GameFramework/Character.h"
 #include "BaseDummyCharacter.generated.h"
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnBatteryStatusChangedSignature, EBatteryStatus, NewBatteryStatus);
 
 UCLASS()
 class UNREALAGILITYARENA_API ABaseDummyCharacter : public ACharacter
@@ -12,18 +15,43 @@ class UNREALAGILITYARENA_API ABaseDummyCharacter : public ACharacter
 	GENERATED_BODY()
 
 public:
-	// Sets default values for this character's properties
 	ABaseDummyCharacter();
-
-protected:
-	// Called when the game starts or when spawned
+	
+	UFUNCTION(BlueprintCallable, Category="Dummy Character")
+	void SetWalkSpeed();
+	
+	UFUNCTION(BlueprintCallable, Category="Dummy Character")
+	void SetRunSpeed();
+	
+	UFUNCTION(BlueprintCallable, BlueprintGetter, Category="Dummy Character")
+	EBatteryStatus GetBatteryStatus() const;
+	
+	FOnBatteryStatusChangedSignature OnBatteryStatusChanged;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dummy Character")
+	float MaxBatteryLevel {100.f};
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dummy Character")
+	float BatteryCostPerTick {5.f};
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dummy Character")
+	float BatteryRechargePerTick {1.f};
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dummy Character")
+	float RunSpeed {650.f};
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dummy Character")
+	float WalkSpeed {500.f};
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Dummy Character")
+	float MovementRandomDeviation {5.f};
+	
 	virtual void BeginPlay() override;
-
-public:	
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
-
-	// Called to bind functionality to input
-	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-
+	virtual void Tick(float DeltaSeconds) override;
+protected:
+private:
+	UPROPERTY()
+	float BatteryLevel;
+	
+	
 };
