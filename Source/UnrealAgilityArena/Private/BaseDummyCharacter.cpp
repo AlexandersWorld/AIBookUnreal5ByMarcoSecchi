@@ -29,7 +29,7 @@ ABaseDummyCharacter::ABaseDummyCharacter()
 	static ConstructorHelpers::FObjectFinder<UAnimBlueprint> AnimBlueprintAsset(TEXT("Game/KayKit/PrototypeBits/Character/ABP_Dummy.ABP_Dummy"));
 	if (AnimBlueprintAsset.Succeeded())
 	{
-		GetMesh()->SetAnimClass(AnimBlueprintAsset.Object->GeneratedClass);
+		GetMesh()->SetAnimInstanceClass(AnimBlueprintAsset.Object->GeneratedClass);
 	}
 	
 	GetCapsuleComponent()->InitCapsuleSize(50.f, 120.f);
@@ -85,15 +85,20 @@ void ABaseDummyCharacter::SetRunSpeed()
 
 EBatteryStatus ABaseDummyCharacter::GetBatteryStatus() const
 {
-	switch (const auto Value = BatteryLevel / MaxBatteryLevel)
+	const auto Value = BatteryLevel / MaxBatteryLevel;
+	
+	if (Value < 0.05f)
 	{
-	case Value < 0.05f:
 		return EBatteryStatus::EBS_Empty;
-	case Value < 0.35f:
+	}
+	if (Value < 0.35f)
+	{
 		return EBatteryStatus::EBS_Low;
-	case Value < 0.95f:
+	}
+	if (Value < 0.95f)
+	{
 		return EBatteryStatus::EBS_Medium;
-	default:
-		return EBatteryStatus::EBS_Full;
-	} 
+	}
+	
+	return EBatteryStatus::EBS_Full;
 }
