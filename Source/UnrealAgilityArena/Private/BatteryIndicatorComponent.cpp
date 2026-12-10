@@ -7,7 +7,7 @@
 UBatteryIndicatorComponent::UBatteryIndicatorComponent()
 {
 	static ConstructorHelpers::FObjectFinder<UStaticMesh>
-		StaticMeshAsset(TEXT("/Game/_GENERATED_MarcoSecchi/SM_HeadLight.SM"));
+		StaticMeshAsset(TEXT("Game/_GENERATED_MarcoSecchi/SM_HeadLight.SM"));
 	
 	if (StaticMeshAsset.Succeeded())
 	{
