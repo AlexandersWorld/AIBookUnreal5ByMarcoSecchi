@@ -9,8 +9,6 @@ UAnimNotify_Shoot::UAnimNotify_Shoot() : Super()
 #if WITH_EDITORONLY_DATA
 	NotifyColor = FColor(222, 142, 142, 255);
 #endif
-	
-	
 }
 
 void UAnimNotify_Shoot::Notify(USkeletalMeshComponent* MeshComp, UAnimSequenceBase* Animation,
