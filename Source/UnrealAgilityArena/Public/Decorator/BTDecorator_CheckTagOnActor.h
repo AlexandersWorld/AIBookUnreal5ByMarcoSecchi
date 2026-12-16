@@ -16,6 +16,7 @@ class UNREALAGILITYARENA_API UBTDecorator_CheckTagOnActor : public UBTDecorator
 	
 public:
 	
+	virtual void InitializeFromAsset(UBehaviorTree& Asset) override;
 protected:
 	UBTDecorator_CheckTagOnActor();
 	
@@ -27,5 +28,4 @@ protected:
 	
 	virtual bool CalculateRawConditionValue(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory) const override;
 	
-	virtual void InitializeFromAsset(UBehaviorTree& Asset) override;
 };
