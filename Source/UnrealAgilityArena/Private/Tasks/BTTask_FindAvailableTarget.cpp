@@ -22,8 +22,14 @@ EBTNodeResult::Type UBTTask_FindAvailableTarget::ExecuteTask(UBehaviorTreeCompon
 	TArray<AActor*> TargetList;
 	UGameplayStatics::GetAllActorsWithTag(GetWorld(), TargetTag, TargetList);
 	
-	const auto RandomTarget = TargetList[FMath::RandRange(0, TargetList.Num() - 1)];
+	bool bTargetFound {false};
 	
-	BlackboardComp->SetValueAsObject(TargetActor.SelectedKeyName, RandomTarget);
-	return EBTNodeResult::Succeeded;
+	if (TargetList.Num() > 0)
+	{
+		const auto RandomTarget = TargetList[FMath::RandRange(0, TargetList.Num() - 1)];
+		BlackboardComp->SetValueAsObject(TargetActor.SelectedKeyName, RandomTarget);
+		bTargetFound = true;
+	}
+	
+	return bTargetFound ? EBTNodeResult::Succeeded : EBTNodeResult::Failed;
 }

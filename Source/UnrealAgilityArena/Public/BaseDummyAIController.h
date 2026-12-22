@@ -22,4 +22,7 @@ protected:
 	TObjectPtr<UBehaviorTree> BehaviorTree;
 	
 	virtual void OnPossess(APawn* InPawn) override;
+	
+	UFUNCTION()
+	void OnPawnDamaged(AActor* DamagedActor, float Damage, const UDamageType* DamageType, AController* InstigateBy, AActor* DamageCauser);
 };
