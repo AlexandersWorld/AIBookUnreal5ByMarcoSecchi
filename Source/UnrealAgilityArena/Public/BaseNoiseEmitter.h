@@ -4,7 +4,7 @@
 #include "GameFramework/Actor.h"
 #include "BaseNoiseEmitter.generated.h"
 
-class UAIPerceptionComponent;
+class UAIPerceptionStimuliSourceComponent;
 class UStateTreeComponent;
 
 UCLASS(Blueprintable)
@@ -28,6 +28,9 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void EmitNoise();
 	
+protected:
+	virtual void BeginPlay() override;
+	
 private:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Dummy Target", meta=(AllowPrivateAccess="true"))
 	UStaticMeshComponent* BaseMeshComponent;
@@ -36,7 +39,7 @@ private:
 	UStaticMeshComponent* DummyMeshComponent;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Dummy Target", meta=(AllowPrivateAccess="true"))
-	UAIPerceptionComponent* PerceptionStimuliSourceComponent;
+	UAIPerceptionStimuliSourceComponent* PerceptionStimuliSourceComponent;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="Dummy Target", meta=(AllowPrivateAccess="true"))
 	UStateTreeComponent* StateTreeComponent;
