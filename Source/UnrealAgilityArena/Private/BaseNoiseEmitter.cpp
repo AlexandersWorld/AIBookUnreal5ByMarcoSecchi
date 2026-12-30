@@ -1,4 +1,5 @@
-﻿#include "BaseNoiseEmitter.h"
+﻿
+#include "BaseNoiseEmitter.h"
 #include "Components/StateTreeComponent.h"
 #include "Perception/AIPerceptionStimuliSourceComponent.h"
 #include "Perception/AISense_Hearing.h"
